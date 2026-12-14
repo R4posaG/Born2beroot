@@ -9,6 +9,10 @@ Virtual Machine using **VirtualBox**. For this I chose to implement a **Debian**
 strict list of rules: no graphical interface, encrypted LVM partitions, an SSH service, a UFW  
 firewall, a strict password policy, a strong configuration for sudo, and an monitoring script.  
 
+## Design Choices
+
+
+
 ## Instructions
 
 ### Prerequisites
