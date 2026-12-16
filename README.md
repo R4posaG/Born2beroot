@@ -4,10 +4,9 @@
 
 ## Description
 
-This project's objective is to introduce the world of virtualization by implementing our first  
-Virtual Machine using **VirtualBox**. For this I chose to implement a **Debian** server following a  
-strict list of rules: no graphical interface, encrypted LVM partitions, an SSH service, a UFW  
-firewall, a strict password policy, a strong configuration for sudo, and an monitoring script.  
+This project's objective is to introduce the world of system administration by implementing a Debian   
+**server** following a strict list of rules: no graphical interface, encrypted LVM partitions, an SSH service,  
+a UFW  firewall, a strict password policy, a strong configuration for sudo, and an monitoring script.  
 
 ## Design Choices
 
