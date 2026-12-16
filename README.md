@@ -90,7 +90,11 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 
 ## Resources
 
-[Born2BeRoot Guide](https://noreply.gitbook.io/born2beroot)
+[Born2BeRoot Guide](https://noreply.gitbook.io/born2beroot)  
+[UFW wiki](https://wiki.ubuntu.com/UFW)  
+[iptables](https://www.geeksforgeeks.org/linux-unix/iptables-command-in-linux-with-examples/)  
+[AppArmor](https://apparmor.net/)  
+[SELinux](https://www.geeksforgeeks.org/linux-unix/what-is-selinux/)  
 
 ### AI Usage
 
