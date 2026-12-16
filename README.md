@@ -4,13 +4,23 @@
 
 ## Description
 
-This project's objective is to introduce the world of system administration by implementing a Debian   
-**server** following a strict list of rules: no graphical interface, encrypted LVM partitions, an SSH service,  
-a UFW  firewall, a strict password policy, a strong configuration for sudo, and an monitoring script.  
+This project's objective is to introduce the world of system administration by implementing a **server**  
+following a strict list of rules: no graphical interface, encrypted LVM partitions, an SSH service,  
+a firewall, a strict password policy, a strong configuration for sudo, and an monitoring script.  
 
 ## Design Choices
 
+- **Virtualization (VirtualBox vs. UTM):** The virtual machine was set up using VirtualBox over UTM due to its broad cross-platform compatibility, extensive documentation, and native support for standard x86_64 architectures across Linux, Windows, and Intel-based Macs.
 
+- **Operating System (Debian vs. Rocky Linux):** Debian was chosen over Rocky Linux because it is more beginner-friendly, features a straightforward package management system (APT), and benefits from a massive community with vast troubleshooting resources.
+
+- **Firewall (UFW):** Because Debian was selected, the firewall was configured using UFW (Uncomplicated Firewall) instead of firewalld. UFW provides a clean, easy-to-manage interface over iptables to strictly enforce incoming and outgoing traffic rules (allowing only port 4242 for SSH).
+
+- **Mandatory Access Control (AppArmor):** To comply with Debian's native security ecosystem, AppArmor was enabled and configured instead of SELinux. AppArmor runs at boot to confine individual programs to a limited set of resources using path-based security profiles, minimizing the attack surface if a service is compromised.
+
+- **Partitioning & Security (LVM):** Disk partitioning was structured using LVM (Logical Volume Manager) with encrypted volumes (LUKS), keeping the layout clean by isolating only the `/home` partition from the root (`/`) and swap volumes. This protects user data from filling up the core system filesystem while allowing flexible volume resizing in the future.
+
+- **Service & Access Hardening (SSH & Sudo):** Remote access was secured via OpenSSH configured on custom port 4242 with root login explicitly disabled. Privilege escalation is strictly controlled through sudo with custom security policies, including strong password requirements, limited authentication attempts, and full I/O command logging.
 
 ## Instructions
 
