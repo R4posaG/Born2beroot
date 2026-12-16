@@ -4,9 +4,9 @@
 
 ## Description
 
-This project's objective is to introduce the world of system administration by implementing a **server**  
-following a strict list of rules: no graphical interface, encrypted LVM partitions, an SSH service,  
-a firewall, a strict password policy, a strong configuration for sudo, and an monitoring script.  
+This project's objective is to introduce the world of system administration by implementing a **server** 
+following a strict list of rules: no graphical interface, encrypted LVM partitions, an SSH service, 
+a firewall, a strict password policy, a strong configuration for sudo, and an automated monitoring script. 
 
 ## Design Choices
 
