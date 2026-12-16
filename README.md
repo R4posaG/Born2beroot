@@ -8,7 +8,7 @@ This project's objective is to introduce the world of system administration by i
 following a strict list of rules: no graphical interface, encrypted LVM partitions, an SSH service, 
 a firewall, a strict password policy, a strong configuration for sudo, and an automated monitoring script. 
 
-## Design Choices
+### Design Choices
 
 - **Virtualization:** The virtual machine was set up using VirtualBox due to its broad cross-platform compatibility, extensive documentation, and native support for standard x86_64 architectures across Linux, Windows, and Intel-based Macs.
 
