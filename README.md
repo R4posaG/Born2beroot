@@ -24,10 +24,10 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 
 ###
 
-VirtualBox vs UTM
-Debian vs Rocky Linux
-AppArmor vs SELinux
-UFW vs firewalld
+VirtualBox vs UTM  
+Debian vs Rocky Linux  
+AppArmor vs SELinux  
+UFW vs firewalld  
 
 ## Instructions
 
