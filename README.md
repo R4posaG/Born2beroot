@@ -22,12 +22,43 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 
 - **Service & Access Hardening:** Remote access was secured via OpenSSH configured on custom port 4242 with root login explicitly disabled. Privilege escalation is strictly controlled through sudo with custom security policies, including strong password requirements, limited authentication attempts, and full I/O command logging.
 
-###
+### System & Tools Comparisons
 
-VirtualBox vs UTM  
-Debian vs Rocky Linux  
-AppArmor vs SELinux  
-UFW vs firewalld  
+#### VirtualBox vs. UTM
+
+| Feature | VirtualBox | UTM |
+| :--- | :--- | :--- |
+| **Platform Support** | Cross-platform (Windows, macOS, Linux) | macOS and iOS only |
+| **Architecture Focus** | Native x86_64 virtualization (with experimental ARM support) | Built on QEMU; excels at Apple Silicon (ARM64) and cross-architecture emulation |
+| **Ecosystem & Docs** | Mature enterprise/community standard with vast troubleshooting resources | Lightweight, modern macOS-native interface with smaller documentation pool |
+
+#### Debian vs. Rocky Linux
+
+| Feature | Debian | Rocky Linux |
+| :--- | :--- | :--- |
+| **Lineage** | Independent community-driven distribution | Downstream clone of Red Hat Enterprise Linux (RHEL) |
+| **Package Manager** | `APT` / `dpkg` (`.deb` packages) | `DNF` / `RPM` (`.rpm` packages) |
+| **Release Cycle** | Stable releases roughly every 2 years; conservative updates | Enterprise lifecycle (10 years of support per major release) |
+| **Target Use Case** | General-purpose servers, desktops, and beginner-friendly administration | Enterprise production environments and RHEL-compatible infrastructure |
+
+#### AppArmor vs. SELinux
+
+| Feature | AppArmor | SELinux |
+| :--- | :--- | :--- |
+| **Default Distribution** | Debian, Ubuntu, SUSE | Rocky Linux, RHEL, Fedora |
+| **Access Control Method** | **Path-based** (restricts programs based on file paths) | **Label-based** (attaches security contexts/labels to inodes, ports, and processes) |
+| **Complexity** | Simpler syntax, easier to read and configure | Highly granular and strict, steeper learning curve |
+| **File Movement Behavior** | Moving a restricted file to a new path can bypass its profile | Security labels move with the file, maintaining restrictions |
+
+#### UFW vs. firewalld
+
+| Feature | UFW (Uncomplicated Firewall) | firewalld |
+| :--- | :--- | :--- |
+| **Default Distribution** | Debian, Ubuntu | Rocky Linux, RHEL, Fedora |
+| **Configuration Style** | Simple, stateless-feeling CLI rules (`ufw allow 4242`) | Dynamic, zone-based management (e.g., `public`, `home`, `trusted` zones) |
+| **Runtime Changes** | Reloads rule sets when modified | Applies changes dynamically at runtime without dropping active connections |
+| **Backend** | `iptables` / `nftables` | `nftables` (formerly `iptables`) |
+
 
 ## Instructions
 
