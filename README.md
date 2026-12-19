@@ -86,6 +86,7 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
     - Check the Pluggable Authentication Modules configuration file: `nano /etc/pam.d/common-password`
     - Check active firewall rules: `sudo service ufw status` and `sudo ufw status numbered`
     - Verify SSH service status: `sudo service ssh status`
+    - Look at: `/etc/ssh/`
     - Inspect LVM partitions and mount points: `lsblk`
     - Check cron job for the monitoring script: `sudo crontab -u root -e`
     - Manually run the monitoring script: `sudo /usr/local/bin/monitoring.sh`
