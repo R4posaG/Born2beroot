@@ -82,6 +82,8 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
     - Check user and group: `getent group sudo user42`
     - Check that sudo is installed: `which sudo`
     - Check sudo rules: `nano /etc/sudoers.d/sudo_config`
+    - Check password min and max days: `nano /etc/login.defs`
+    - Check the Pluggable Authentication Modules configuration file: `nano /etc/pam.d/common-password`
     - Check active firewall rules: `sudo service ufw status` and `sudo ufw status numbered`
     - Verify SSH service status: `sudo service ssh status`
     - Inspect LVM partitions and mount points: `lsblk`
