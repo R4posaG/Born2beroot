@@ -96,6 +96,7 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 [iptables](https://www.geeksforgeeks.org/linux-unix/iptables-command-in-linux-with-examples/)    
 [AppArmor](https://apparmor.net/) 
 [SELinux](https://www.geeksforgeeks.org/linux-unix/what-is-selinux/)  
+[Sudoers Manual](https://www.sudo.ws/docs/man/sudoers.man/)  
 
 ### AI Usage
 
