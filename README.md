@@ -104,6 +104,7 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 [nftables](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/getting-started-with-nftables_configuring-and-managing-networking)  
 [SSH](https://www.ssh.com/academy/ssh) 
 [OpenSSH](https://www.ssh.com/academy/ssh/openssh)  
+[TCP](https://www.geeksforgeeks.org/computer-networks/what-is-transmission-control-protocol-tcp/)  
 
 
 ### AI Usage
