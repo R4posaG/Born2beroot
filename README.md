@@ -14,13 +14,17 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 
 - **Operating System:** Debian was chosen over Rocky Linux because it is more beginner-friendly, features a straightforward package management system (APT), and benefits from a massive community with vast troubleshooting resources.
 
-- **Firewall:** Because Debian was selected, the firewall was configured using UFW (Uncomplicated Firewall). It provides a clean, easy-to-manage interface over iptables to strictly enforce incoming and outgoing traffic rules (allowing only port 4242 for SSH).
+- **Partitioning & Security:** Disk partitioning was structured using LVM (Logical Volume Manager) with encrypted volumes (LUKS), keeping the layout clean by isolating only the `/home` partition from the root (`/`) and swap volumes. This protects user data from filling up the core system filesystem while allowing flexible volume resizing in the future.
+
+- **Sudo Policy:** 3 attempts maximum, custom error message, TTY required, restricted `secure_path`, and input/output logs stored in `/var/log/sudo/`.
 
 - **Mandatory Access Control:** To comply with Debian's native security ecosystem, AppArmor was enabled and configured. AppArmor runs at boot to confine individual programs to a limited set of resources using path-based security profiles, minimizing the attack surface if a service is compromised.
 
-- **Partitioning & Security:** Disk partitioning was structured using LVM (Logical Volume Manager) with encrypted volumes (LUKS), keeping the layout clean by isolating only the `/home` partition from the root (`/`) and swap volumes. This protects user data from filling up the core system filesystem while allowing flexible volume resizing in the future.
+- **Firewall:** Because Debian was selected, the firewall was configured using UFW (Uncomplicated Firewall). It provides a clean, easy-to-manage interface over iptables to strictly enforce incoming and outgoing traffic rules (allowing only port 4242 for SSH).
 
 - **Service & Access Hardening:** Remote access was secured via OpenSSH configured on custom port 4242 with root login explicitly disabled. Privilege escalation is strictly controlled through sudo with custom security policies, including strong password requirements, limited authentication attempts, and full I/O command logging.
+
+- **Services:** `monitoring.sh` runs every 10 minutes via cron and broadcasts system information to all terminals with `wall`.
 
 ### System & Tools Comparisons
 
@@ -81,15 +85,15 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
     - Check hostname: `hostname`
     - Check user and group: `getent group sudo user42`
     - Check that sudo is installed: `which sudo`
-    - Check sudo rules: `nano /etc/sudoers.d/sudo_config`
-    - Check password min and max days: `nano /etc/login.defs`
-    - Check the PAM configuration file: `nano /etc/pam.d/common-password`
-    - Check active firewall rules: `sudo service ufw status` and `sudo ufw status numbered`
+    - Check sudo rules: `/etc/sudoers.d/sudo_config`
+    - Check password min and max days: `/etc/login.defs`
+    - Check the PAM configuration file: `/etc/pam.d/common-password`
+    - Check active firewall rules: `sudo service ufw status`
     - Verify SSH service status: `sudo service ssh status`
-    - Check SSH configs: `/etc/ssh/ssh_config` and `/etc/ssh/sshd_config`
+    - Check SSH configs: `/etc/ssh/sshd_config`
     - Inspect LVM partitions and mount points: `lsblk`
     - Check cron job for the monitoring script: `sudo crontab -e`
-    - Manually run the monitoring script: `sh /usr/local/bin/monitoring.sh`
+    - Manually run the monitoring script: `bash /usr/local/bin/monitoring.sh`
 
 ## Resources
 
