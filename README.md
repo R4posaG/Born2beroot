@@ -94,6 +94,9 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 ## Resources
 
 [Born2BeRoot Guide](https://noreply.gitbook.io/born2beroot)  
+[VM](https://www.vmware.com/topics/virtual-machine) 
+[Hypervisor](https://www.vmware.com/topics/hypervisor) 
+[Server](https://www.techtarget.com/news/server/871827/)  
 [AppArmor](https://apparmor.net/) 
 [SELinux](https://www.geeksforgeeks.org/linux-unix/what-is-selinux/)  
 [Sudo](https://www.sudo.ws/) 
@@ -104,7 +107,8 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 [nftables](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/getting-started-with-nftables_configuring-and-managing-networking)  
 [SSH](https://www.ssh.com/academy/ssh) 
 [OpenSSH](https://www.ssh.com/academy/ssh/openssh)  
-[TCP](https://www.geeksforgeeks.org/computer-networks/what-is-transmission-control-protocol-tcp/)  
+[TCP](https://www.geeksforgeeks.org/computer-networks/what-is-transmission-control-protocol-tcp/) 
+[UDP](https://www.fortinet.com/resources/cyberglossary/user-datagram-protocol-udp)  
 
 
 ### AI Usage
