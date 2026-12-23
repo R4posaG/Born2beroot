@@ -83,13 +83,13 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
     - Check that sudo is installed: `which sudo`
     - Check sudo rules: `nano /etc/sudoers.d/sudo_config`
     - Check password min and max days: `nano /etc/login.defs`
-    - Check the Pluggable Authentication Modules configuration file: `nano /etc/pam.d/common-password`
+    - Check the PAM configuration file: `nano /etc/pam.d/common-password`
     - Check active firewall rules: `sudo service ufw status` and `sudo ufw status numbered`
     - Verify SSH service status: `sudo service ssh status`
-    - Look at: `/etc/ssh/`
+    - Check SSH configs: `/etc/ssh/ssh_config` and `/etc/ssh/sshd_config`
     - Inspect LVM partitions and mount points: `lsblk`
-    - Check cron job for the monitoring script: `sudo crontab -u root -e`
-    - Manually run the monitoring script: `sudo /usr/local/bin/monitoring.sh`
+    - Check cron job for the monitoring script: `sudo crontab -e`
+    - Manually run the monitoring script: `sh /usr/local/bin/monitoring.sh`
 
 ## Resources
 
