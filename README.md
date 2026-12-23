@@ -111,6 +111,8 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 [OpenSSH](https://www.ssh.com/academy/ssh/openssh) 
 [TCP](https://www.geeksforgeeks.org/computer-networks/what-is-transmission-control-protocol-tcp/) 
 [UDP](https://www.fortinet.com/resources/cyberglossary/user-datagram-protocol-udp)  
+[Cron/Crontab](https://www.w3schools.com/bash/bash_cron.php) 
+[Bash](https://www.w3schools.com/bash/)  
 
 
 ### AI Usage
