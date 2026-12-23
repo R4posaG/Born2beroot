@@ -10,7 +10,7 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 
 ### Design Choices
 
-- **Virtualization:** The virtual machine was set up using VirtualBox due to its broad cross-platform compatibility, extensive documentation, and native support for standard x86_64 architectures across Linux, Windows, and Intel-based Macs.
+- **Virtualization:** The virtual machine was set up using VirtualBox due to its broad cross-platform compatibility, extensive documentation, and native support for standard x86_64 architectures.
 
 - **Operating System:** Debian was chosen over Rocky Linux because it is more beginner-friendly, features a straightforward package management system (APT), and benefits from a massive community with vast troubleshooting resources.
 
@@ -98,7 +98,8 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 [VM](https://www.vmware.com/topics/virtual-machine) 
 [Server](https://www.techtarget.com/news/server/871827/)  
 [LVM](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_logical_volumes/overview-of-logical-volume-management_configuring-and-managing-logical-volumes) 
-[Mount-point](https://www.techtarget.com/news/mount-point/871741/)  
+[Mount-point](https://www.techtarget.com/news/mount-point/871741/) 
+[Swap](https://www.geeksforgeeks.org/operating-systems/swap-space-in-operating-system/)  
 [AppArmor](https://apparmor.net/) 
 [SELinux](https://www.geeksforgeeks.org/linux-unix/what-is-selinux/) 
 [Sudo](https://www.sudo.ws/) 
