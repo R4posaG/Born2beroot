@@ -94,12 +94,17 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 ## Resources
 
 [Born2BeRoot Guide](https://noreply.gitbook.io/born2beroot)  
-[UFW wiki](https://wiki.ubuntu.com/UFW) 
-[firewalld](https://firewalld.org/)  
-[iptables](https://www.geeksforgeeks.org/linux-unix/iptables-command-in-linux-with-examples/)    
 [AppArmor](https://apparmor.net/) 
 [SELinux](https://www.geeksforgeeks.org/linux-unix/what-is-selinux/)  
-[Sudoers Manual](https://www.sudo.ws/docs/man/sudoers.man/)  
+[Sudo](https://www.sudo.ws/) 
+[Sudoers](https://www.sudo.ws/docs/man/sudoers.man/)  
+[UFW](https://wiki.ubuntu.com/UFW) 
+[firewalld](https://firewalld.org/)  
+[iptables](https://www.geeksforgeeks.org/linux-unix/iptables-command-in-linux-with-examples/) 
+[nftables](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/getting-started-with-nftables_configuring-and-managing-networking)  
+[SSH](https://www.ssh.com/academy/ssh) 
+[OpenSSH](https://www.ssh.com/academy/ssh/openssh)  
+
 
 ### AI Usage
 
