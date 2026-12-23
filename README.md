@@ -55,7 +55,7 @@ a firewall, a strict password policy, a strong configuration for sudo, and an au
 | Feature | UFW (Uncomplicated Firewall) | firewalld |
 | :--- | :--- | :--- |
 | **Default Distribution** | Debian, Ubuntu | Rocky Linux, RHEL, Fedora |
-| **Configuration Style** | Simple, stateless-feeling CLI rules (`ufw allow 4242`) | Dynamic, zone-based management (e.g., `public`, `home`, `trusted` zones) |
+| **Configuration Style** | Simple, declarative/abstracted CLI rules (`ufw allow 4242`) | Dynamic, zone-based management (e.g., `public`, `home`, `trusted` zones) |
 | **Runtime Changes** | Reloads rule sets when modified | Applies changes dynamically at runtime without dropping active connections |
 | **Backend** | `iptables` / `nftables` | `nftables` (formerly `iptables`) |
 
