@@ -84,31 +84,74 @@ Because Debian was selected, the firewall was configured using **UFW** (Uncompli
 - [Oracle VM VirtualBox](https://www.virtualbox.org/) installed on the host machine.
 - The latest stable Debian ISO image.
 
+### Installation
+1. Create a new VM and boot it from the Debian ISO.
+2. Add a port-forwarding rule: host port `4242` → guest port `4242`.
+3. Follow the non-graphical installer. Partition the disk with `Guided - use entire disk and set up encrypted LVM`, or manually.
+4. Do not install any desktop environment.
+5. Install the GRUP boot loader and finish installation.
 
-### Setup & Execution
+### Setup
 
- 1. **Launch the Virtual Machine:** Open VirtualBox, select the `Born2beroot` VM, and click Start.
- 2. **Connect via SSH:** From the host terminal, connect to the server on port `4242`  
-(ensure VirtualBox port forwarding maps host port `4242` to guest port `4242`):
+Log in as root (`su`) and configure the system:
+
+1. **Packages:**
+   ```bash
+   apt update && apt install sudo ufw libpam-pwquality openssh-server
+   ```
+2. **Users and groups:**
+   ```bash
+   adduser <login>
+   groupadd user42
+   adduser <username> sudo
+   adduser <username> user42  
+   ```
+3. **SSH:**  
+   in `/etc/ssh/sshd_config` set `Port 4242` and `PermitRootLogin no`, then run `systemctl restart ssh`.
+4. **Firewall:**  
+   `ufw allow 4242` followed by `ufw enable`.
+5. **Password expiry:**  
+   in `/etc/login.defs` set `PASS_MAX_DAYS 30`, `PASS_MIN_DAYS 2` and `PASS_WARN_AGE 7`.
+   For existing users: `chage -M 30 -m 2 -W 7 <username>`.
+6. **Password complexity:**  
+   in `/etc/pam.d/common-password`, add to the `pam_pwquality.so` line:
+   `retry=3 minlen=10 ucredit=-1 lcredit=-1 dcredit=-1 maxrepeat=3 reject_username difok=7 enforce_for_root`.
+7. **Sudo:**  
+   create the log folder (`mkdir /var/log/sudo`) and edit `visudo -f /etc/sudoers.d/sudo_config` to set:
+   `passwd_tries=3`, a custom `badpass_message`, `requiretty`, `secure_path`,
+   and logging with `logfile`, `log_input`, `log_output` and `iolog_dir` in `/var/log/sudo/`.
+8. **Monitoring:**  
+   place `monitoring.sh` in `/usr/local/bin/`, make it executable (`chmod +x`), and add to `sudo crontab -e`:
+   `*/10 * * * * /usr/local/bin/monitoring.sh`
+
+
+### Execution
+
+ 1. Launch the Virtual Machine and enter the disk-encryption passphrase.
+ 2. Log in with your user
+ 3. From the host terminal, connect through SSH 
+(port forwarding must map host `4242` to guest `4242`):
 ```bash
    ssh <username>@localhost -p 4242
 ```
- 3. **Verify System Configuration:**
-    - OS in use: `uname --kernel-version`
-    - Hostname: `hostname`
-    - User and groups: `getent group sudo user42`
-    - Sudo installed: `which sudo`
-    - Sudo rules: `/etc/sudoers.d/sudo_config`
-    - Sudo logs: `/var/log/sudo/`  
-    - Password min and max days: `/etc/login.defs`
-    - Password complexity (PAM): `/etc/pam.d/common-password`
-    - UFW status and rules: `sudo service ufw status`
-    - SSH service status: `sudo service ssh status`
-    - SSH server config: `/etc/ssh/sshd_config`
-    - AppArmor status: `sudo aa-status`
-    - Partitions and mount points: `lsblk`
-    - Cron job for the monitoring script: `sudo crontab -e`
-    - Monitoring script: `/usr/local/bin/monitoring.sh`
+
+### Verification
+
+  - OS in use: `uname --kernel-version`
+  - Hostname: `hostname`
+  - User and groups: `getent group sudo user42`
+  - Sudo installed: `which sudo`
+  - Sudo rules: `/etc/sudoers.d/sudo_config`
+  - Sudo logs: `/var/log/sudo/`  
+  - Password min and max days: `/etc/login.defs`
+  - Password complexity (PAM): `/etc/pam.d/common-password`
+  - UFW status and rules: `sudo service ufw status`
+  - SSH service status: `sudo service ssh status`
+  - SSH server config: `/etc/ssh/sshd_config`
+  - AppArmor status: `sudo aa-status`
+  - Partitions and mount points: `lsblk`
+  - Cron job for the monitoring script: `sudo crontab -e`
+  - Monitoring script: `/usr/local/bin/monitoring.sh`
 
 ## Resources
 
