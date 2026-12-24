@@ -115,14 +115,23 @@ Log in as root (`su`) and configure the system:
    For existing users: `chage -M 30 -m 2 -W 7 <username>`.
 6. **Password complexity:**  
    in `/etc/pam.d/common-password`, add to the `pam_pwquality.so` line:
-   `retry=3 minlen=10 ucredit=-1 lcredit=-1 dcredit=-1 maxrepeat=3 reject_username difok=7 enforce_for_root`.
-7. **Sudo:**  
-   create the log folder (`mkdir /var/log/sudo`) and edit `visudo -f /etc/sudoers.d/sudo_config` to set:
-   `passwd_tries=3`, a custom `badpass_message`, `requiretty`, `secure_path`,
-   and logging with `logfile`, `log_input`, `log_output` and `iolog_dir` in `/var/log/sudo/`.
-8. **Monitoring:**  
-   place `monitoring.sh` in `/usr/local/bin/`, make it executable (`chmod +x`), and add to `sudo crontab -e`:
-   `*/10 * * * * /usr/local/bin/monitoring.sh`
+   ```
+   retry=3 minlen=10 ucredit=-1 lcredit=-1 dcredit=-1 maxrepeat=3 reject_username difok=7 enforce_for_root
+   ```
+8. **Sudo:**  
+   create the log folder `/var/log/sudo` and edit `/etc/sudoers.d/sudo_config` to set:
+     ```
+     Defaults  passwd_tries=3
+     Defaults  badpass_message="Mensaje de error personalizado"
+     Defaults  logfile="/var/log/sudo/sudo_config"
+     Defaults  log_input, log_output
+     Defaults  iolog_dir="/var/log/sudo"
+     Defaults  requiretty
+     Defaults  secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"
+     ```
+9. **Monitoring:**  
+   configure `/usr/local/bin/monitoring.sh` and make it executable, run `sudo crontab -e` and add
+   `*/10 * * * * /usr/local/bin/monitoring.sh` to it.
 
 
 ### Execution
