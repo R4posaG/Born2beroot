@@ -122,7 +122,7 @@ Log in as root (`su`) and configure the system:
    create the log folder `/var/log/sudo` and edit `/etc/sudoers.d/sudo_config` to set:
      ```
      Defaults  passwd_tries=3
-     Defaults  badpass_message="Mensaje de error personalizado"
+     Defaults  badpass_message="Custom Error Message"
      Defaults  logfile="/var/log/sudo/sudo_config"
      Defaults  log_input, log_output
      Defaults  iolog_dir="/var/log/sudo"
