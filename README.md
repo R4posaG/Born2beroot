@@ -112,27 +112,28 @@ Because Debian was selected, the firewall was configured using **UFW** (Uncompli
 
 ## Resources
 
-[Born2BeRoot Guide](https://noreply.gitbook.io/born2beroot)  
-[Hypervisor](https://www.vmware.com/topics/hypervisor) 
-[VM](https://www.vmware.com/topics/virtual-machine) 
-[Server](https://www.techtarget.com/news/server/871827/)  
-[LVM](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_logical_volumes/overview-of-logical-volume-management_configuring-and-managing-logical-volumes) 
-[Mount-point](https://www.techtarget.com/news/mount-point/871741/) 
-[Swap](https://www.geeksforgeeks.org/operating-systems/swap-space-in-operating-system/)  
-[AppArmor](https://apparmor.net/) 
-[SELinux](https://www.geeksforgeeks.org/linux-unix/what-is-selinux/) 
-[Sudo](https://www.sudo.ws/) 
+### References
+- [Born2BeRoot Guide](https://noreply.gitbook.io/born2beroot)  
+- [Virtual Machine](https://www.vmware.com/topics/virtual-machine)  
+- [Hypervisor](https://www.vmware.com/topics/hypervisor)  
+- [Server](https://www.techtarget.com/news/server/871827/)   
+- [LVM](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_managing_logical_volumes/overview-of-logical-volume-management_configuring-and-managing-logical-volumes)  
+- [Mount point](https://www.techtarget.com/news/mount-point/871741/)  
+- [Swap](https://www.geeksforgeeks.org/operating-systems/swap-space-in-operating-system/)  
+- [AppArmor](https://apparmor.net/)  
+- [SELinux](https://www.geeksforgeeks.org/linux-unix/what-is-selinux/)  
+- [Sudo](https://www.sudo.ws/) and 
 [Sudoers](https://www.sudo.ws/docs/man/sudoers.man/)  
-[UFW](https://wiki.ubuntu.com/UFW) 
-[firewalld](https://firewalld.org/) 
-[iptables](https://www.geeksforgeeks.org/linux-unix/iptables-command-in-linux-with-examples/) 
-[nftables](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/getting-started-with-nftables_configuring-and-managing-networking)  
-[SSH](https://www.ssh.com/academy/ssh) 
+- [UFW](https://wiki.ubuntu.com/UFW)  
+- [firewalld](https://firewalld.org/)  
+- [iptables](https://www.geeksforgeeks.org/linux-unix/iptables-command-in-linux-with-examples/) 
+- [nftables](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/configuring_and_managing_networking/getting-started-with-nftables_configuring-and-managing-networking)  
+- [SSH](https://www.ssh.com/academy/ssh) and 
 [OpenSSH](https://www.ssh.com/academy/ssh/openssh) 
-[TCP](https://www.geeksforgeeks.org/computer-networks/what-is-transmission-control-protocol-tcp/) 
-[UDP](https://www.fortinet.com/resources/cyberglossary/user-datagram-protocol-udp)  
-[Cron/Crontab](https://www.w3schools.com/bash/bash_cron.php) 
-[Bash](https://www.w3schools.com/bash/)  
+- [TCP](https://www.geeksforgeeks.org/computer-networks/what-is-transmission-control-protocol-tcp/) 
+- [UDP](https://www.fortinet.com/resources/cyberglossary/user-datagram-protocol-udp)    
+- [Cron/Crontab](https://www.w3schools.com/bash/bash_cron.php)  
+- [Bash](https://www.w3schools.com/bash/)  
 
 
 ### AI Usage
